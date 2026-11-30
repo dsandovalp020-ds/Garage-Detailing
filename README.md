@@ -32,6 +32,26 @@ sincronización. Mantenga el archivo en un lugar privado y haga copias de
 seguridad seguras. Las bases nuevas se crean con permisos de lectura y escritura
 solo para el usuario actual; los permisos de archivos existentes no se cambian.
 
+## Interfaz web
+
+```sh
+python3 web.py
+```
+
+El servidor escucha en el puerto indicado por la variable de entorno `PORT`
+(por defecto `8000`), de modo que puede ejecutarse como servicio web, por
+ejemplo en Railway. La ruta de la base de datos SQLite se configura con la
+variable de entorno `CITAS_DB` (por defecto `citas.db`):
+
+```sh
+PORT=8080 CITAS_DB=/ruta/a/citas.db python3 web.py
+```
+
+La página permite agendar citas, ver la lista de citas y cancelarlas por su
+número, con las mismas reglas que la versión de consola. Al igual que esa
+versión, no incluye autenticación, así que no la exponga públicamente con datos
+personales reales sin protegerla.
+
 ## Pruebas
 
 ```sh
