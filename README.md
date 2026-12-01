@@ -1,2 +1,0 @@
-# Garage-Detailing
-agente ia
