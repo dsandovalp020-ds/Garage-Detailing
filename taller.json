@@ -1,0 +1,15 @@
+{
+  "zona_horaria": "America/Bogota",
+  "horario": {
+    "lun": ["08:00", "18:00"],
+    "mar": ["08:00", "18:00"],
+    "mie": ["08:00", "18:00"],
+    "jue": ["08:00", "18:00"],
+    "vie": ["08:00", "18:00"],
+    "sab": ["08:00", "14:00"],
+    "dom": null
+  },
+  "paso_min": 30,
+  "anticipacion_min": 60,
+  "recordatorios": [["cita_24h", 1440], ["cita_2h", 120]]
+}

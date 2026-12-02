@@ -1,0 +1,47 @@
+{
+  "cita_24h": {
+    "meta": "",
+    "params": ["nombre", "servicio", "fecha", "hora", "vehiculo"],
+    "texto": "Hola {nombre} 👋 Te recordamos tu cita de {servicio} mañana {fecha} a las {hora} para tu {vehiculo}. Si necesitas reprogramar, respóndenos por aquí."
+  },
+  "cita_2h": {
+    "meta": "",
+    "params": ["nombre", "servicio", "hora"],
+    "texto": "Hola {nombre}, tu cita de {servicio} es hoy a las {hora}. ¡Te esperamos en Garage Detailing!"
+  },
+  "cliente_orden_recibida": {
+    "meta": "",
+    "params": ["nombre", "vehiculo", "numero", "servicio"],
+    "texto": "Hola {nombre}, recibimos tu {vehiculo}. Tu orden es {numero} ({servicio}). Te avisamos cuando avance."
+  },
+  "cliente_orden_en_proceso": {
+    "meta": "",
+    "params": ["nombre", "vehiculo", "numero"],
+    "texto": "Hola {nombre}, ya empezamos a trabajar en tu {vehiculo} (orden {numero})."
+  },
+  "cliente_orden_lista": {
+    "meta": "",
+    "params": ["nombre", "vehiculo", "numero"],
+    "texto": "Hola {nombre}, ¡tu {vehiculo} está listo! Orden {numero}. Puedes pasar a recogerlo."
+  },
+  "tecnico_cita_nueva": {
+    "meta": "",
+    "params": ["tecnico", "cita_id", "servicio", "fecha", "hora", "vehiculo", "cliente"],
+    "texto": "{tecnico}, nueva cita #{cita_id}: {servicio}, {fecha} a las {hora}, {vehiculo}, cliente {cliente}."
+  },
+  "tecnico_cita_cancelada": {
+    "meta": "",
+    "params": ["tecnico", "cita_id", "servicio", "fecha", "hora", "vehiculo"],
+    "texto": "{tecnico}, se canceló la cita #{cita_id}: {servicio}, {fecha} a las {hora}, {vehiculo}."
+  },
+  "tecnico_orden_asignada": {
+    "meta": "",
+    "params": ["tecnico", "numero", "servicio", "vehiculo"],
+    "texto": "{tecnico}, te asignaron la orden {numero}: {servicio}, {vehiculo}. Actualiza el estado respondiendo: /estado {numero} proceso"
+  },
+  "admin_humano_solicitado": {
+    "meta": "",
+    "params": ["nombre", "telefono"],
+    "texto": "El cliente {nombre} ({telefono}) pidió hablar con una persona. El bot quedó en pausa 2 h en ese chat. Usa /reanudar {telefono} para reactivarlo."
+  }
+}

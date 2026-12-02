@@ -1,0 +1,7 @@
+[
+  {"codigo": "lavado_detallado", "nombre": "Lavado detallado", "duracion_min": 120},
+  {"codigo": "limpieza_interior", "nombre": "Limpieza interior profunda", "duracion_min": 150},
+  {"codigo": "descontaminacion_pintura", "nombre": "Descontaminación de pintura", "duracion_min": 180},
+  {"codigo": "polichado", "nombre": "Polichado", "duracion_min": 240},
+  {"codigo": "recubrimiento_ceramico", "nombre": "Recubrimiento cerámico", "duracion_min": 480}
+]

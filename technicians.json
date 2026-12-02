@@ -1,0 +1,11 @@
+[
+  {"id": 1, "nombre": "Tecnico 1", "telefono": "3124730794"},
+  {"id": 2, "nombre": "Tecnico 2", "telefono": "3014264969"},
+  {"id": 3, "nombre": "Tecnico 3", "telefono": ""},
+  {"id": 4, "nombre": "Tecnico 4", "telefono": ""},
+  {"id": 5, "nombre": "Tecnico 5", "telefono": ""},
+  {"id": 6, "nombre": "Tecnico 6", "telefono": ""},
+  {"id": 7, "nombre": "Tecnico 7", "telefono": ""},
+  {"id": 8, "nombre": "Tecnico 8", "telefono": ""},
+  {"id": 9, "nombre": "Tecnico 9", "telefono": ""}
+]
