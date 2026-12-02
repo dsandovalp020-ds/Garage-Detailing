@@ -4,7 +4,10 @@
 from contextlib import closing
 from html import escape
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from urllib.parse import parse_qs
+from urllib.parse import parse_qs, urlparse
+import hashlib
+import hmac
+import json
 import os
 import sqlite3
 
@@ -67,12 +70,50 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(cuerpo)
 
     def do_GET(self):
-        if self.path.split("?")[0] == "/":
+        if self.path.split("?")[0] == "/webhook":
+            # Verificación de Meta: devuelve hub.challenge si el token coincide.
+            q = parse_qs(urlparse(self.path).query)
+            token = os.environ.get("META_VERIFY_TOKEN", "")
+            if (token and q.get("hub.mode", [""])[0] == "subscribe"
+                    and hmac.compare_digest(q.get("hub.verify_token", [""])[0], token)):
+                self._texto(200, q.get("hub.challenge", [""])[0])
+            else:
+                self._texto(403, "Forbidden")
+        elif self.path.split("?")[0] == "/":
             self._enviar(200, render())
         else:
             self._enviar(404, render("Página no encontrada."))
 
+    def _texto(self, codigo, texto):
+        cuerpo = texto.encode("utf-8")
+        self.send_response(codigo)
+        self.send_header("Content-Type", "text/plain; charset=utf-8")
+        self.send_header("Content-Length", str(len(cuerpo)))
+        self.end_headers()
+        self.wfile.write(cuerpo)
+
+    def _webhook(self):
+        largo = max(0, min(int(self.headers.get("Content-Length") or 0), 1_000_000))
+        crudo = self.rfile.read(largo)
+        secreto = os.environ.get("META_APP_SECRET", "")
+        if secreto:
+            esperado = "sha256=" + hmac.new(secreto.encode(), crudo, hashlib.sha256).hexdigest()
+            if not hmac.compare_digest(esperado, self.headers.get("X-Hub-Signature-256", "")):
+                self._texto(403, "Firma inválida")
+                return
+        try:
+            print("webhook:", json.dumps(json.loads(crudo)), flush=True)
+        except ValueError:
+            pass
+        self._texto(200, "EVENT_RECEIVED")
+
     def do_POST(self):
+        if self.path.split("?")[0] == "/webhook":
+            try:
+                self._webhook()
+            except ValueError:
+                self._texto(400, "Bad Request")
+            return
         try:
             largo = max(0, min(int(self.headers.get("Content-Length") or 0), MAX_CUERPO))
         except ValueError:
