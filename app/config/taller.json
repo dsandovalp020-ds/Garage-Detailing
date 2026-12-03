@@ -1,4 +1,5 @@
 {
+  "negocio": {"nombre": "Garage Detailing", "nit": "", "direccion": "", "telefono": "+57 312 387 0801"},
   "zona_horaria": "America/Bogota",
   "horario": {
     "lun": ["08:00", "18:00"],

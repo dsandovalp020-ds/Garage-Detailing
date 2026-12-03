@@ -7,7 +7,7 @@ from datetime import datetime
 
 from app import settings
 from app.errors import ErrorNegocio
-from app.services import control, historial, notify, orders, scheduling
+from app.services import control, historial, notify, orders, recibos, scheduling
 from app.services import customers
 from app.utils import fecha_legible
 
@@ -43,6 +43,9 @@ TOOLS = [
     _t("listar_mis_citas", "Citas próximas del cliente."),
     _t("cancelar_cita", "Cancela una cita del cliente.", {"cita_id": {"type": "integer"}}, ["cita_id"]),
     _t("consultar_mis_ordenes", "Órdenes de servicio abiertas del cliente y su estado."),
+    _t("enviar_mi_recibo", "Envía al cliente, en PDF por WhatsApp, el recibo de pago de una orden ya pagada. "
+       "Sin 'numero' envía el más reciente.",
+       {"numero": {"type": "string", "description": "número de orden GD-..., opcional"}}),
     _t("hablar_con_humano", "Pasa el chat a una persona del taller y pausa al bot en este chat."),
 ]
 
@@ -91,6 +94,17 @@ def _despachar(nombre, a, tel):
     if nombre == "consultar_mis_ordenes":
         return {"ordenes": [{"numero": o["numero"], "estado": o["estado"], "servicio": o["servicio"],
                              "vehiculo": o["vehiculo"]} for o in orders.listar_del_cliente(cid)]}
+    if nombre == "enviar_mi_recibo":
+        lista = recibos.recibos_del_cliente(cid)
+        if a.get("numero"):
+            lista = [d for d in lista if d["numero"] == a["numero"].strip().upper()]
+        if not lista:
+            raise ErrorNegocio("No hay recibos emitidos para este cliente" + (" con ese número" if a.get("numero") else "")
+                               + ". El recibo lo emite el taller al momento del pago.")
+        d = lista[0]
+        if not recibos.enviar(d):
+            raise ErrorNegocio("No se pudo enviar el PDF en este momento")
+        return {"ok": True, "enviado": {"numero": d["numero"], "servicio": d["servicio"], "valor": recibos.pesos(d["valor"])}}
     raise ErrorNegocio(f"Herramienta desconocida: {nombre}")
 
 

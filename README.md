@@ -16,7 +16,7 @@ Agente de WhatsApp para **un solo taller**: FastAPI + SQLite (volumen de Railway
 ## Comandos del equipo (por WhatsApp)
 
 Técnicos (teléfono en `technicians.json`): `/ordenes`, `/estado GD-… proceso|calidad|listo [nota]` (solo sus órdenes), `/agenda [AAAA-MM-DD]`.
-Administración (`ADMIN_PHONES`): todo lo anterior sobre todos los técnicos, más `/recibir CITA_ID`, `/nueva PLACA SERVICIO [tecnico_id]`, `/asignar GD-… tecnico_id`, `/pausar TEL|todos [min]`, `/reanudar TEL|todos`, `/bloquear TEL [motivo]`, `/desbloquear TEL`, `/historial TEL [n]`, `/control`.
+Administración (`ADMIN_PHONES`): todo lo anterior sobre todos los técnicos, más `/recibir CITA_ID`, `/nueva PLACA SERVICIO [tecnico_id]`, `/asignar GD-… tecnico_id`, `/recibo GD-… VALOR [medio]` (envía al cliente el recibo de pago en PDF), `/pausar TEL|todos [min]`, `/reanudar TEL|todos`, `/bloquear TEL [motivo]`, `/desbloquear TEL`, `/historial TEL [n]`, `/control`.
 
 ## Control: bloqueo, pausa, historial
 
@@ -54,7 +54,8 @@ WhatsApp solo permite texto libre si el destinatario escribió en las últimas 2
 - `app/config/servicios.json`: servicios y duraciones **inventados**.
 - `app/config/taller.json`: horario (lun–vie 8–18, sáb 8–14), grilla de 30 min, anticipación 60 min.
 - `app/config/technicians.json`: los técnicos 3 a 9 no tienen teléfono, así que quedan **inactivos** (no reciben citas). Al añadir su número y redesplegar se activan.
-- No hay precios cargados; el bot deriva esas preguntas a una persona.
+- No hay precios cargados; el bot deriva esas preguntas a una persona. El valor del recibo se escribe en `/recibo` (o se toma del campo opcional `"precio"` de `servicios.json`). El recibo es un comprobante de pago, **no** una factura electrónica DIAN.
+- `taller.json` → `negocio`: nombre, NIT, dirección y teléfono que salen en el encabezado del recibo.
 
 ## Límites conocidos
 

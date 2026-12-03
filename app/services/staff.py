@@ -4,7 +4,7 @@ from datetime import date, datetime
 
 from app import db, settings
 from app.errors import ErrorNegocio
-from app.services import control, historial, orders, scheduling
+from app.services import control, historial, orders, recibos, scheduling
 from app.services.common import nombre_servicio
 from app.utils import hora_legible, normalize_phone
 
@@ -21,6 +21,7 @@ AYUDA_ADMIN = (
     + "\n/recibir CITA_ID — crea la orden de una cita"
     "\n/nueva PLACA SERVICIO [tecnico_id] — orden sin cita"
     "\n/asignar GD-... tecnico_id"
+    "\n/recibo GD-... VALOR [medio] — envía el recibo PDF al cliente"
     "\n/pausar TEL|todos [minutos] · /reanudar TEL|todos"
     "\n/bloquear TEL [motivo] · /desbloquear TEL"
     "\n/historial TEL [n] · /control"
@@ -97,6 +98,20 @@ def _cmd_asignar(rol, tec, args):
     return f"✅ {o['numero']} asignada a {o['tecnico']}."
 
 
+def _cmd_recibo(rol, tec, args):
+    if not args:
+        return "Uso: /recibo GD-... VALOR [medio de pago]. Ej: /recibo GD-20261203-001 180000 nequi"
+    valor = recibos.parsear_valor(args[1]) if len(args) > 1 else None
+    if len(args) > 1 and valor is None:
+        return "⚠️ Valor no válido. Ej: /recibo GD-20261203-001 180000 nequi"
+    d, enviado = recibos.emitir(args[0], valor, " ".join(args[2:]))
+    total = recibos.pesos(d["valor"])
+    if enviado:
+        return f"🧾 Recibo {d['numero']} por {total} enviado en PDF a {d['cliente'] or d['cliente_tel']}."
+    return (f"🧾 Recibo {d['numero']} por {total} registrado, pero WhatsApp no lo entregó: el cliente debe haber "
+            f"escrito en las últimas 24 h. Cuando escriba, puede pedir su recibo y el bot se lo envía.")
+
+
 def _cmd_pausar(rol, tec, args):
     if not args:
         return "Uso: /pausar TEL [minutos] o /pausar todos [minutos]"
@@ -149,11 +164,12 @@ def _cmd_control(rol, tec, args):
 
 COMANDOS = {
     "/ayuda": _cmd_ayuda, "/ordenes": _cmd_ordenes, "/estado": _cmd_estado, "/agenda": _cmd_agenda,
-    "/recibir": _cmd_recibir, "/nueva": _cmd_nueva, "/asignar": _cmd_asignar, "/pausar": _cmd_pausar,
+    "/recibir": _cmd_recibir, "/nueva": _cmd_nueva, "/asignar": _cmd_asignar, "/recibo": _cmd_recibo,
+    "/pausar": _cmd_pausar,
     "/reanudar": _cmd_reanudar, "/bloquear": _cmd_bloquear, "/desbloquear": _cmd_desbloquear,
     "/historial": _cmd_historial, "/control": _cmd_control,
 }
-SOLO_ADMIN = {"/recibir", "/nueva", "/asignar", "/pausar", "/reanudar", "/bloquear", "/desbloquear",
+SOLO_ADMIN = {"/recibir", "/nueva", "/asignar", "/recibo", "/pausar", "/reanudar", "/bloquear", "/desbloquear",
               "/historial", "/control"}
 
 
