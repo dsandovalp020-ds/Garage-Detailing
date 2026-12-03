@@ -1,6 +1,6 @@
 [
   {"id": 1, "nombre": "Tecnico 1", "telefono": "3124730794"},
-  {"id": 2, "nombre": "Tecnico 2", "telefono": "3014264969"},
+  {"id": 2, "nombre": "Tecnico 2", "telefono": ""},
   {"id": 3, "nombre": "Tecnico 3", "telefono": ""},
   {"id": 4, "nombre": "Tecnico 4", "telefono": ""},
   {"id": 5, "nombre": "Tecnico 5", "telefono": ""},
