@@ -49,6 +49,9 @@ CREATE TABLE IF NOT EXISTS ordenes(
   estado TEXT NOT NULL DEFAULT 'recibido'
     CHECK(estado IN ('recibido','en_proceso','control_calidad','listo','entregado','cancelada')),
   notas TEXT,
+  valor INTEGER,          -- pagado, en pesos (lo fija /recibo)
+  medio_pago TEXT,
+  pagado_en TEXT,
   creado_en TEXT NOT NULL,
   actualizado_en TEXT NOT NULL
 );

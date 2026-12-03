@@ -48,9 +48,22 @@ def init_db():
     try:
         c.execute("PRAGMA journal_mode=WAL")
         c.executescript(SCHEMA.read_text(encoding="utf-8"))
+        _migrar(c)
     finally:
         c.close()
     sync_tecnicos()
+
+
+# Columnas añadidas después de crear la base en producción (CREATE TABLE IF NOT EXISTS no las agrega).
+MIGRACIONES = {"ordenes": [("valor", "INTEGER"), ("medio_pago", "TEXT"), ("pagado_en", "TEXT")]}
+
+
+def _migrar(c):
+    for tabla, columnas in MIGRACIONES.items():
+        existentes = {r["name"] for r in c.execute(f"PRAGMA table_info({tabla})")}
+        for nombre, tipo in columnas:
+            if nombre not in existentes:
+                c.execute(f"ALTER TABLE {tabla} ADD COLUMN {nombre} {tipo}")
 
 
 def sync_tecnicos():
